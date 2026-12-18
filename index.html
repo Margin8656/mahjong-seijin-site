@@ -16,54 +16,54 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="ja_JP" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="module" crossorigin src="./assets/index-CJmeIjJX.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BAlxkasP.css">
+    <script type="module" crossorigin src="./assets/index-DFijDk4K.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-8ME48Gja.css">
   </head>
   <body>
     <main id="title" class="title-screen">
       <header class="brand">
-        <h1>人類0勝</h1>
-        <div class="subtitle">―AI麻雀―</div>
+        <h1 data-i18n="app.title">人類0勝</h1>
+        <div class="subtitle" data-i18n="app.subtitle">―AI麻雀―</div>
         <p class="no"><span id="puzzle-no">#1</span> <span id="puzzle-date"></span></p>
       </header>
 
-      <section class="tally" aria-label="今日の人類の成績">
-        <p class="who">今日の人類</p>
-        <p class="big"><span id="wins">0</span><small>勝</small> <span id="losses">0</span><small>敗</small></p>
+      <section class="tally" aria-label="今日の人類の成績" data-i18n-aria="title.tallyAria">
+        <p class="who" data-i18n="title.who">今日の人類</p>
+        <p class="big"><span id="wins">0</span><small data-i18n="title.win">勝</small> <span id="losses">0</span><small data-i18n="title.loss">敗</small></p>
         <p id="squares" class="squares"></p>
         <p id="tally-note" class="note"></p>
       </section>
 
       <section class="daily">
-        <button id="daily-go" class="primary big-btn">今日の東風戦に挑む</button>
-        <button id="share-today" class="hidden">今日の結果を共有</button>
+        <button id="daily-go" class="primary big-btn" data-i18n="title.go">今日の東風戦に挑む</button>
+        <button id="share-today" class="hidden" data-i18n="title.shareToday">今日の結果を共有</button>
         <p id="status" class="status" role="status"></p>
-        <p class="rules">最強AI（産業用アーム 第1〜3号機）と東風戦を打ちます。各局の配牌とツモは、日付で決まり全員同じです。1位で人類の1勝。何度でも挑めます。日付が変わると0勝0敗に戻ります。</p>
+        <p class="rules" data-i18n="title.rules">最強AI（産業用アーム 第1〜3号機）と東風戦を打ちます。各局の配牌とツモは、日付で決まり全員同じです。1位で人類の1勝。何度でも挑めます。日付が変わると0勝0敗に戻ります。</p>
         <p id="countdown" class="countdown"></p>
       </section>
 
       <details class="free">
-        <summary>自由対局</summary>
+        <summary data-i18n="free.title">自由対局</summary>
         <div class="free-row">
-          <label>長さ <select id="free-rounds">
-            <option value="1">東風戦</option>
-            <option value="2">東南戦</option>
+          <label><span data-i18n="free.length">長さ</span> <select id="free-rounds">
+            <option value="1" data-i18n="free.tonpu">東風戦</option>
+            <option value="2" data-i18n="free.hanchan">東南戦</option>
           </select></label>
-          <label>相手 <select id="free-bot">
-            <option value="mix">最強AI（アザトはバランス・ガメツはトップ狙い・シブトはラス回避）</option>
-            <option value="B">最強AI（全機バランス型）</option>
-            <option value="A">最強AI（全機トップ狙い）</option>
-            <option value="C">最強AI（全機ラス回避）</option>
-            <option value="simple">練習用CPU（弱い）</option>
+          <label><span data-i18n="free.opponent">相手</span> <select id="free-bot">
+            <option value="mix" data-i18n="free.mix">最強AI（アザトはバランス・ガメツはトップ狙い・シブトはラス回避）</option>
+            <option value="B" data-i18n="free.allB">最強AI（全機バランス型）</option>
+            <option value="A" data-i18n="free.allA">最強AI（全機トップ狙い）</option>
+            <option value="C" data-i18n="free.allC">最強AI（全機ラス回避）</option>
+            <option value="simple" data-i18n="free.simple">練習用CPU（弱い）</option>
           </select></label>
-          <button id="free-go">対局開始</button>
+          <button id="free-go" data-i18n="free.go">対局開始</button>
         </div>
-        <p class="note">自由対局は今日の成績に入りません。</p>
+        <p class="note" data-i18n="free.note">自由対局は今日の成績に入りません。</p>
       </details>
 
       <footer class="foot">
-        AIエンジン: <a href="https://riichi.miai.moe/" target="_blank" rel="noopener">Miai Mahjong</a> by nanomena
-        · <button id="credits-open" class="link">クレジットとライセンス</button>
+        <span data-i18n="footer.engine">AIエンジン:</span> <a href="https://riichi.miai.moe/" target="_blank" rel="noopener">Miai Mahjong</a> by nanomena
+        · <button id="credits-open" class="link" data-i18n="footer.credits">クレジットとライセンス</button>
       </footer>
     </main>
 
@@ -71,15 +71,16 @@
 
     <div id="credits" class="overlay hidden">
       <div class="result credits">
-        <h2>クレジット</h2>
+        <h2 data-i18n="credits.title">クレジット</h2>
         <ul>
-          <li>AIエンジン: <a href="https://riichi.miai.moe/" target="_blank" rel="noopener">Miai Mahjong</a> by nanomena。モデルは <a href="./miai/MODEL-LICENSE.txt" target="_blank">Miai Model License 1.0</a>。</li>
-          <li>推論エンジン: <a href="https://github.com/nanomena/mikiri" target="_blank" rel="noopener">Mikiri</a>（<a href="./mikiri/LICENSE.txt" target="_blank">MIT License</a>）。</li>
-          <li>牌画像: <a href="https://github.com/FluffyStuff/riichi-mahjong-tiles" target="_blank" rel="noopener">FluffyStuff「Riichi Mahjong Tiles」</a>（CC0）。</li>
+          <li data-i18n-html="credits.engine">AIエンジン: <a href="https://riichi.miai.moe/" target="_blank" rel="noopener">Miai Mahjong</a> by nanomena。モデルは <a href="./miai/MODEL-LICENSE.txt" target="_blank">Miai Model License 1.0</a>。</li>
+          <li data-i18n-html="credits.mikiri">推論エンジン: <a href="https://github.com/nanomena/mikiri" target="_blank" rel="noopener">Mikiri</a>（<a href="./mikiri/LICENSE.txt" target="_blank">MIT License</a>）。</li>
+          <li data-i18n-html="credits.tiles">牌画像: <a href="https://github.com/FluffyStuff/riichi-mahjong-tiles" target="_blank" rel="noopener">FluffyStuff「Riichi Mahjong Tiles」</a>（CC0）。</li>
+          <li data-i18n-html="credits.fonts"></li>
         </ul>
-        <h2>ルール</h2>
-        <p>四人打ち、25000点持ち、赤ドラ3枚、喰いタンあり、後付けあり、喰い替えなし。今日の東風戦は東1局の親があなたです。打ち筋は、第1号機 アザトがバランス型、第2号機 ガメツがトップ狙い、第3号機 シブトがラス回避です。同点はAIの勝ちとします。</p>
-        <button id="credits-close" class="primary">閉じる</button>
+        <h2 data-i18n="credits.rulesTitle">ルール</h2>
+        <p data-i18n="credits.rules">四人打ち、25000点持ち、赤ドラ3枚、喰いタンあり、後付けあり、喰い替えなし。今日の東風戦は東1局の親があなたです。打ち筋は、第1号機 アザトがバランス型、第2号機 ガメツがトップ狙い、第3号機 シブトがラス回避です。同点はAIの勝ちとします。</p>
+        <button id="credits-close" class="primary" data-i18n="common.close">閉じる</button>
       </div>
     </div>
   </body>
