@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>麻雀星人襲来</title>
+    <meta name="claude:search" content="一人用のリーチ麻雀ゲーム。地球代表のプレイヤーが、麻雀AIの打つ麻雀星人3体と東南戦や東風戦で対局する。緑の卓に牌が並び、ツモ・リーチ・ポン・チー・ロンをボタンで選ぶ。" />
+    <script type="module" crossorigin src="./assets/index-L0CJkY5f.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CBnB7261.css">
+  </head>
+  <body>
+    <div id="start" class="start">
+      <h1>麻雀星人襲来</h1>
+      <p class="lead">麻雀星人が攻めてきた。<br />地球代表は、あなただ。</p>
+      <div class="opts">
+        <label>相手 <select id="ai">
+          <option value="B">Miai（バランス型）</option>
+          <option value="A">Miai（トップ狙い）</option>
+          <option value="C">Miai（ラス回避）</option>
+          <option value="simple">練習用CPU（弱い）</option>
+        </select></label>
+        <label>対局 <select id="rounds">
+          <option value="2">東南戦</option>
+          <option value="1">東風戦</option>
+        </select></label>
+      </div>
+      <button id="go" class="primary">対局開始</button>
+      <p id="status" class="status"></p>
+      <p class="credit">
+        対戦AI: <a href="https://riichi.miai.moe/">Miai Mahjong</a> by nanomena（モデル: <a href="./miai/MODEL-LICENSE.txt">Miai Model License 1.0</a>、エンジン Mikiri: MIT）<br />
+        牌画像: FluffyStuff「Riichi Mahjong Tiles」(CC0)
+      </p>
+    </div>
+    <div id="game"></div>
+  </body>
+</html>

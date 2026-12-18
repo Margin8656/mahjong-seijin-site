@@ -1,0 +1,10 @@
+{
+  "name": "riichi-4p-2612.safetensors",
+  "size": 51487700,
+  "sha256": "00c647edef44bccef45b5df36ee5f2181fc6070bd26253968461dcb3892bae04",
+  "parts": [
+    "riichi-4p-2612.safetensors.part0",
+    "riichi-4p-2612.safetensors.part1",
+    "riichi-4p-2612.safetensors.part2"
+  ]
+}
