@@ -1,4 +1,5 @@
 # 人類0勝: 確認待ちの勝ちを、公開中のゲームで牌譜どおりに再生して確かめる（1時間ごと）。
+# 4台に分けて並べて動かす（公開リポジトリの Actions は無料）。
 name: verify-wins
 on:
   schedule:
@@ -13,13 +14,25 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: verifier
+          sparse-checkout: |
+            verifier
+            miai/model.json
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # モデルを保存したブラウザのデータを持ち越す（モデルの版が変われば作り直す）
+      - uses: actions/cache@v4
+        with:
+          path: ~/verifier-profile
+          key: verifier-profile-${{ hashFiles('miai/model.json') }}-${{ matrix.shard }}
+          restore-keys: verifier-profile-${{ hashFiles('miai/model.json') }}-
       - run: npm ci
         working-directory: verifier
       - run: node verify.mjs
@@ -29,4 +42,7 @@ jobs:
           SITE: https://margin8656.github.io/mahjong-seijin-site/
           CHROME: /usr/bin/google-chrome
           LIMIT_MS: "2400000"
+          SHARD: ${{ matrix.shard }}
+          OF: "4"
+          PROFILE_DIR: /home/runner/verifier-profile
           VERIFY_TOKEN: ${{ secrets.VERIFY_TOKEN }}

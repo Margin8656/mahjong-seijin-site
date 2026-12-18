@@ -8,19 +8,30 @@ import { readFileSync } from "node:fs";
 const SITE = process.env.SITE ?? "https://margin8656.github.io/mahjong-seijin-site/";
 const CHROME = process.env.CHROME ?? "/usr/bin/google-chrome";
 const LIMIT_MS = Number(process.env.LIMIT_MS ?? 40 * 60000); // 1回の実行で使う時間の上限
+const SHARD = Number(process.env.SHARD ?? 0), OF = Number(process.env.OF ?? 1); // 確認役を並べるときの分担
+// モデル（51MB）はページが端末に保存する。この場所を Actions のキャッシュで持ち越せば、毎回取り直さない
+const PROFILE_DIR = process.env.PROFILE_DIR;
 
 // ブラウザは確認するものがあるときだけ起動する
 let browser = null, page = null;
-async function replay(seed, log) {
+async function openPage() {
   if (!page) {
-    browser = await puppeteer.launch({ executablePath: CHROME, args: ["--no-sandbox"], headless: true });
+    browser = await puppeteer.launch({ executablePath: CHROME, args: ["--no-sandbox"], headless: true, ...(PROFILE_DIR ? { userDataDir: PROFILE_DIR } : {}) });
     page = await browser.newPage();
     page.on("pageerror", (e) => console.log("pageerror:", e.message));
     await page.goto(SITE, { waitUntil: "load" });
     await page.waitForFunction(() => typeof window.__replay === "function", { timeout: 60000 });
   }
-  return page.evaluate((s, l) => window.__replay(s, l), seed, log);
+  return page;
 }
+async function replay(seed, log) {
+  return (await openPage()).evaluate((s, l) => window.__replay(s, l), seed, log);
+}
+let ver = null;
+async function currentVersion() {
+  return (ver ??= await (await openPage()).evaluate(() => window.__version));
+}
+const skipped = new Set();
 
 if (process.argv[2] === "--replay") {
   const r = await replay(Number(process.argv[3]), JSON.parse(readFileSync(process.argv[4], "utf8")));
@@ -35,11 +46,19 @@ if (process.argv[2] === "--replay") {
   const t0 = Date.now();
   let n = 0;
   while (Date.now() - t0 < LIMIT_MS) {
-    const res = await fetch(`${API}/verify/pending`, { headers: auth });
+    const res = await fetch(`${API}/verify/pending?shard=${SHARD}&of=${OF}`, { headers: auth });
     if (!res.ok) throw new Error(`pending: HTTP ${res.status}`);
     const { games } = await res.json();
-    if (!games.length) break;
+    // 残りが版違いで飛ばしたものだけなら終える
+    if (!games.length || games.every((g) => skipped.has(g.gid))) break;
     for (const g of games) {
+      // ゲームの版が違う牌譜は今の公開版では正しく再生できない。弾かずに確認待ちのまま残す
+      const ver = await currentVersion();
+      if (g.ver && g.ver !== ver) {
+        console.log(`gid ${g.gid}: version ${g.ver} != ${ver}, left pending`);
+        skipped.add(g.gid);
+        continue;
+      }
       let r;
       try {
         r = await replay(g.seed, g.log);
