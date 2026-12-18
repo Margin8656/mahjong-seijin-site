@@ -3,34 +3,72 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>麻雀星人襲来</title>
-    <meta name="claude:search" content="一人用のリーチ麻雀ゲーム。地球代表のプレイヤーが、麻雀AIの打つ麻雀星人3体と東南戦や東風戦で対局する。緑の卓に牌が並び、ツモ・リーチ・ポン・チー・ロンをボタンで選ぶ。" />
-    <script type="module" crossorigin src="./assets/index-L0CJkY5f.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CBnB7261.css">
+    <title>今日のAI麻雀</title>
+    <meta name="claude:search" content="毎日同じ山で麻雀AIのMiai 3体と東1局を打つ、一人用のリーチ麻雀ゲーム。今日の人類の勝敗と、自分の判断がAIとどれだけ一致したかを絵文字で共有できる。緑の卓と白い牌の画面。" />
+    <meta name="description" content="毎日同じ山で、最強クラスの麻雀AI「Miai」3体と東1局。人類は今日、何勝できるか。" />
+    <script type="module" crossorigin src="./assets/index-BgzECWa7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-0rDSkP2n.css">
   </head>
   <body>
-    <div id="start" class="start">
-      <h1>麻雀星人襲来</h1>
-      <p class="lead">麻雀星人が攻めてきた。<br />地球代表は、あなただ。</p>
-      <div class="opts">
-        <label>相手 <select id="ai">
-          <option value="B">Miai（バランス型）</option>
-          <option value="A">Miai（トップ狙い）</option>
-          <option value="C">Miai（ラス回避）</option>
-          <option value="simple">練習用CPU（弱い）</option>
-        </select></label>
-        <label>対局 <select id="rounds">
-          <option value="2">東南戦</option>
-          <option value="1">東風戦</option>
-        </select></label>
+    <main id="title" class="title-screen">
+      <header class="brand">
+        <h1>今日のAI麻雀</h1>
+        <p class="no"><span id="puzzle-no">#1</span> <span id="puzzle-date"></span></p>
+      </header>
+
+      <section class="tally" aria-label="今日の人類の成績">
+        <p class="who">今日の人類</p>
+        <p class="big"><span id="wins">0</span><small>勝</small> <span id="losses">0</span><small>敗</small></p>
+        <p id="squares" class="squares"></p>
+        <p id="tally-note" class="note"></p>
+      </section>
+
+      <section class="daily">
+        <button id="daily-go" class="primary big-btn">今日の一局に挑む</button>
+        <button id="share-today" class="hidden">今日の結果を共有</button>
+        <p id="status" class="status" role="status"></p>
+        <p class="rules">全員が同じ配牌・同じツモで、Miai 3体と東1局だけを打ちます。1位で人類の1勝。何度でも挑めます。日付が変わると0勝0敗に戻ります。</p>
+        <p id="countdown" class="countdown"></p>
+      </section>
+
+      <details class="free">
+        <summary>自由対局</summary>
+        <div class="free-row">
+          <label>長さ <select id="free-rounds">
+            <option value="1">東風戦</option>
+            <option value="2">東南戦</option>
+          </select></label>
+          <label>相手 <select id="free-bot">
+            <option value="B">Miai（バランス型）</option>
+            <option value="A">Miai（トップ狙い）</option>
+            <option value="C">Miai（ラス回避）</option>
+            <option value="simple">練習用CPU（弱い）</option>
+          </select></label>
+          <button id="free-go">対局開始</button>
+        </div>
+        <p class="note">自由対局は今日の成績に入りません。</p>
+      </details>
+
+      <footer class="foot">
+        対戦AI: <a href="https://riichi.miai.moe/" target="_blank" rel="noopener">Miai Mahjong</a> by nanomena
+        · <button id="credits-open" class="link">クレジットとライセンス</button>
+      </footer>
+    </main>
+
+    <div id="game" class="hidden"></div>
+
+    <div id="credits" class="overlay hidden">
+      <div class="result credits">
+        <h2>クレジット</h2>
+        <ul>
+          <li>対戦AI: <a href="https://riichi.miai.moe/" target="_blank" rel="noopener">Miai Mahjong</a> by nanomena。モデルは <a href="./miai/MODEL-LICENSE.txt" target="_blank">Miai Model License 1.0</a>。</li>
+          <li>推論エンジン: <a href="https://github.com/nanomena/mikiri" target="_blank" rel="noopener">Mikiri</a>（<a href="./mikiri/LICENSE.txt" target="_blank">MIT License</a>）。</li>
+          <li>牌画像: <a href="https://github.com/FluffyStuff/riichi-mahjong-tiles" target="_blank" rel="noopener">FluffyStuff「Riichi Mahjong Tiles」</a>（CC0）。</li>
+        </ul>
+        <h2>ルール</h2>
+        <p>四人打ち、25000点持ち、赤ドラ3枚、喰いタンあり、後付けあり、喰い替えなし。今日の一局は東1局のみで、あなたが親。同点はAIの勝ちとします。</p>
+        <button id="credits-close" class="primary">閉じる</button>
       </div>
-      <button id="go" class="primary">対局開始</button>
-      <p id="status" class="status"></p>
-      <p class="credit">
-        対戦AI: <a href="https://riichi.miai.moe/">Miai Mahjong</a> by nanomena（モデル: <a href="./miai/MODEL-LICENSE.txt">Miai Model License 1.0</a>、エンジン Mikiri: MIT）<br />
-        牌画像: FluffyStuff「Riichi Mahjong Tiles」(CC0)
-      </p>
     </div>
-    <div id="game"></div>
   </body>
 </html>
