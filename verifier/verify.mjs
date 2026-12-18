@@ -40,7 +40,15 @@ if (process.argv[2] === "--replay") {
     const { games } = await res.json();
     if (!games.length) break;
     for (const g of games) {
-      const r = await replay(g.seed, g.log).catch((e) => ({ error: String(e) }));
+      let r;
+      try {
+        r = await replay(g.seed, g.log);
+      } catch (e) {
+        // 再生そのものが失敗した（通信・ブラウザの不調）。本物の勝ちを弾かないよう、確認待ちのまま残して終える
+        console.log(`gid ${g.gid}: replay failed, left pending: ${e}`);
+        await browser?.close();
+        process.exit(1);
+      }
       const ok = !r.error && r.rank === 0;
       const reason = r.error ?? (ok ? "ok" : `rank ${r.rank + 1}`);
       await fetch(`${API}/verify/result`, { method: "POST", headers: { ...auth, "Content-Type": "application/json" }, body: JSON.stringify({ gid: g.gid, ok, reason }) });
