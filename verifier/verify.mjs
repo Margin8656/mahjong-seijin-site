@@ -45,8 +45,17 @@ if (process.argv[2] === "--replay") {
   const auth = { Authorization: `Bearer ${TOKEN}` };
   const t0 = Date.now();
   let n = 0;
+  // 確認待ちがあるときだけ公開版を開き、その版の確認待ちだけを受け取る（版違いの行で列が詰まらないように）
+  let verQ = "";
   while (Date.now() - t0 < LIMIT_MS) {
-    const res = await fetch(`${API}/verify/pending?shard=${SHARD}&of=${OF}`, { headers: auth });
+    let res = await fetch(`${API}/verify/pending?shard=${SHARD}&of=${OF}${verQ}`, { headers: auth });
+    if (res.ok && !verQ) {
+      const peek = await res.clone().json();
+      if (peek.games.length) {
+        verQ = `&ver=${encodeURIComponent(await currentVersion())}`;
+        res = await fetch(`${API}/verify/pending?shard=${SHARD}&of=${OF}${verQ}`, { headers: auth });
+      }
+    }
     if (!res.ok) throw new Error(`pending: HTTP ${res.status}`);
     const { games } = await res.json();
     // 残りが版違いで飛ばしたものだけなら終える
