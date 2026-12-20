@@ -57,12 +57,13 @@ async function handle(req) {
     case "feed": {
       const ptr = sessions.get(req.sid);
       if (!ptr) throw new Error("mikiri: unknown session");
+      const t0 = performance.now();
       const result = withCString(JSON.stringify(req.events), (p) => {
         const out = wasm._mikiri_session_feed_json(ptr, p, req.withOutcome ? 1 : 0);
         if (!out) throw new Error(lastError());
         return JSON.parse(wasm.UTF8ToString(out));
       });
-      return { result };
+      return { result, ms: performance.now() - t0 };
     }
     case "close": {
       const ptr = sessions.get(req.sid);
