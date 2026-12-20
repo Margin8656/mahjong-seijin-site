@@ -79,7 +79,19 @@ if (process.argv[2] === "--replay") {
       }
       const ok = !r.error && r.rank === 0;
       const reason = r.error ?? (ok ? "ok" : `rank ${r.rank + 1}`);
-      await fetch(`${API}/verify/result`, { method: "POST", headers: { ...auth, "Content-Type": "application/json" }, body: JSON.stringify({ gid: g.gid, ok, reason }) });
+      // 結果を返す。保存に失敗したら少し待って2回まで送り直し、それでもだめなら止める（確認済みと数えない）
+      let saved = false;
+      for (let k = 0; k < 3 && !saved; k++) {
+        if (k) await new Promise((r) => setTimeout(r, 5000 * k));
+        const res = await fetch(`${API}/verify/result`, { method: "POST", headers: { ...auth, "Content-Type": "application/json" }, body: JSON.stringify({ gid: g.gid, ok, reason }) }).catch((e) => ({ ok: false, status: String(e) }));
+        // 409 は、ほかの確認役が先に結果を返した（確認待ちではなくなった）
+        saved = res.ok || res.status === 409;
+        if (!saved) console.log(`gid ${g.gid}: saving result failed (${res.status})`);
+      }
+      if (!saved) {
+        await browser?.close();
+        process.exit(1);
+      }
       console.log(`gid ${g.gid} (${g.date}): ${ok ? "win" : "rejected"} ${reason}`);
       n++;
       if (Date.now() - t0 >= LIMIT_MS) break;
