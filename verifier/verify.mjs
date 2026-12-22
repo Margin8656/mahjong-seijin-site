@@ -39,8 +39,9 @@ if (process.argv[2] === "--replay") {
 } else {
   const API = process.env.API, TOKEN = process.env.VERIFY_TOKEN;
   if (!API || !TOKEN) {
-    console.log("API or VERIFY_TOKEN is not set; nothing to do");
-    process.exit(0);
+    // 設定が抜けたまま「成功」で終わると、確認が止まっていることに気づけない（2026-12-22 に実際に起きた）
+    console.log("API or VERIFY_TOKEN is not set; cannot verify");
+    process.exit(1);
   }
   const auth = { Authorization: `Bearer ${TOKEN}` };
   const t0 = Date.now();
