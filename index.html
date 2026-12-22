@@ -16,8 +16,8 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="ja_JP" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="module" crossorigin src="./assets/index-Z99VO4Q4.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BHtSYGE9.css">
+    <script type="module" crossorigin src="./assets/index-DPccuz5h.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CAOCtfKt.css">
   </head>
   <body>
     <main id="title" class="title-screen">
@@ -31,18 +31,22 @@
         <p class="who" data-i18n="title.who">今日の人類</p>
         <p class="big"><span id="wins">0</span><small data-i18n="title.win">勝</small> <span id="losses">0</span><small data-i18n="title.loss">敗</small></p>
         <p id="world-sub" class="world-sub"></p>
-        <p id="dex-lamps" class="dex-lamps" role="img"></p>
-        <p id="squares" class="squares"></p>
         <p id="tally-note" class="note"></p>
       </section>
 
       <section class="daily">
         <button id="daily-go" class="primary big-btn" data-i18n="title.go">今日の東風戦に挑む</button>
-        <button id="share-today" class="hidden" data-i18n="title.shareToday">今日の結果を共有</button>
+        <button id="report-today" class="hidden" data-i18n="title.shareToday">今日の結果を共有</button>
         <button id="open-dex" class="hidden">称号図鑑</button>
         <p id="status" class="status" role="status"></p>
-        <p class="rules" data-i18n="title.rules">最強AI（産業用アーム 第1〜3号機）と東風戦を打ちます。山の並びは日付で決まり、全員同じです。1位で人類の1勝。本番はその日の最初の1戦だけです。途中で抜けると4位扱いになります。2戦目からは練習として何度でも打てますが、記録には入りません。毎日 日本時間9時に新しい山になり、0勝0敗に戻ります。</p>
-        <p id="countdown" class="countdown"></p>
+        <div class="rules">
+          <p class="lead" data-i18n="title.rulesLead">相手は最強AI 3台。人類は、あなた1人です。</p>
+          <p data-i18n="title.rules1">東風戦で1位なら、人類の1勝。2位以下は、人類の1敗です。</p>
+          <p data-i18n="title.rules2">山は毎日変わり、全人類が同じ山に挑みます。</p>
+          <p data-i18n="title.rules3">記録に残るのは、1日1回、最初の対局だけ。途中で席を立つと4位です。</p>
+          <p data-i18n="title.rules4">2回目からは練習です。何度負けても、人類の記録には残りません。</p>
+          <p id="countdown" class="countdown"></p>
+        </div>
       </section>
 
       <details class="free">
