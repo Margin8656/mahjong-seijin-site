@@ -8,6 +8,8 @@ import { readFileSync } from "node:fs";
 const SITE = process.env.SITE ?? "https://margin8656.github.io/mahjong-seijin-site/";
 const CHROME = process.env.CHROME ?? "/usr/bin/google-chrome";
 const LIMIT_MS = Number(process.env.LIMIT_MS ?? 40 * 60000); // 1回の実行で使う時間の上限
+// 1局分ではなく1戦まるごとの再生を1回の呼び出しで待つ。puppeteer の既定（3分）だと、長い対局の勝ちを確認できない
+const REPLAY_MS = Number(process.env.REPLAY_MS ?? 30 * 60000);
 const SHARD = Number(process.env.SHARD ?? 0), OF = Number(process.env.OF ?? 1); // 確認役を並べるときの分担
 // モデル（51MB）はページが端末に保存する。この場所を Actions のキャッシュで持ち越せば、毎回取り直さない
 const PROFILE_DIR = process.env.PROFILE_DIR;
@@ -16,7 +18,7 @@ const PROFILE_DIR = process.env.PROFILE_DIR;
 let browser = null, page = null;
 async function openPage() {
   if (!page) {
-    browser = await puppeteer.launch({ executablePath: CHROME, args: ["--no-sandbox"], headless: true, ...(PROFILE_DIR ? { userDataDir: PROFILE_DIR } : {}) });
+    browser = await puppeteer.launch({ executablePath: CHROME, args: ["--no-sandbox"], headless: true, protocolTimeout: REPLAY_MS, ...(PROFILE_DIR ? { userDataDir: PROFILE_DIR } : {}) });
     page = await browser.newPage();
     page.on("pageerror", (e) => console.log("pageerror:", e.message));
     await page.goto(SITE, { waitUntil: "load" });
